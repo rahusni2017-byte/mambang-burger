@@ -3,95 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mambang Burger - Kota Bharu</title>
+<title>Mambang Burger</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff8e7;margin:0;padding:15px}
+body{font-family:Arial;background:#fff8e7;padding:15px}
 h1{text-align:center;color:#d35400}
-p{text-align:center}
-.card{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.card h3{margin:0}
-.price{color:#27ae60;font-weight:bold}
-button{padding:8px 14px;border:none;border-radius:8px;background:#d35400;color:white;font-weight:bold;cursor:pointer}
-input{width:45px;text-align:center;padding:6px}
-.order-box{background:white;border-radius:12px;padding:15px;margin-top:20px}
-.order-box input, .order-box select{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}
+.card{background:white;border-radius:12px;padding:15px;margin:12px 0}
+.price{color:green;font-weight:bold}
+button{padding:10px 16px;background:#d35400;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.box{background:white;border-radius:12px;padding:15px;margin-top:20px}
+.box input,.box select{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}
 #hantar{background:#25D366;font-size:18px;width:100%;padding:14px}
 </style>
 </head>
 <body>
 <h1>🍔 MAMBANG BURGER</h1>
-<p>Kota Bharu | Buka 5 Petang - 11 Malam</p>
+<p style="text-align:center">Kota Bharu | Buka 5 Petang - 11 Malam</p>
 
 <div class="card">
-<h3>Burger Biasa</h3>
-<p>Daging + Sos Special</p>
-<p class="price">RM5.00</p>
-<button onclick="tambah('Burger Biasa',5)">+ Tambah</button>
+<h3>Burger Biasa - <span class="price">RM5</span></h3>
+<button class="add-btn" data-nama="Burger Biasa" data-harga="5">+ Tambah</button>
 </div>
 
 <div class="card">
-<h3>Burger Special</h3>
-<p>Double Daging + Cheese</p>
-<p class="price">RM8.00</p>
-<button onclick="tambah('Burger Special',8)">+ Tambah</button>
+<h3>Burger Special - <span class="price">RM8</span></h3>
+<button class="add-btn" data-nama="Burger Special" data-harga="8">+ Tambah</button>
 </div>
 
 <div class="card">
-<h3>Burger Ayam Crispy</h3>
-<p>Ayam Goreng Rangup</p>
-<p class="price">RM7.00</p>
-<button onclick="tambah('Burger Ayam Crispy',7)">+ Tambah</button>
+<h3>Burger Ayam Crispy - <span class="price">RM7</span></h3>
+<button class="add-btn" data-nama="Burger Ayam Crispy" data-harga="7">+ Tambah</button>
 </div>
 
 <div class="card">
-<h3>Air Balang</h3>
-<p>Teh Ais / Sirap</p>
-<p class="price">RM3.00</p>
-<button onclick="tambah('Air Balang',3)">+ Tambah</button>
+<h3>Air Balang - <span class="price">RM3</span></h3>
+<button class="add-btn" data-nama="Air Balang" data-harga="3">+ Tambah</button>
 </div>
 
-<div class="order-box">
+<div class="box">
 <h2>🛒 Order Kamu</h2>
 <div id="senarai">Belum ada order lagi</div>
-<p><b>Jumlah: <span id="jumlah">RM0.00</span></b></p>
-<hr>
-<label>Nama Kamu:</label>
+<p><b>Jumlah: <span id="jumlah">RM0</span></b></p>
+<label>Nama:</label>
 <input type="text" id="nama" placeholder="Contoh: Rahusni">
-<label>Nak Delivery atau Ambil Sendiri?</label>
-<select id="cara">
-<option>Delivery</option>
-<option>Ambil Sendiri</option>
-</select>
-<label>Alamat / Nota:</label>
-<input type="text" id="alamat" placeholder="Contoh: Taman Desa, Rawang">
-<button id="hantar" onclick="hantar()">Hantar Order Ke WhatsApp ✅</button>
+<label>Cara:</label>
+<select id="cara"><option>Delivery</option><option>Ambil Sendiri</option></select>
+<label>Alamat:</label>
+<input type="text" id="alamat" placeholder="Taman Desa, Rawang">
+<button id="hantar">Hantar Order Ke WhatsApp ✅</button>
 </div>
 
 <script>
-let cart = [];
-let total = 0;
-function tambah(nama,harga){
-  cart.push(nama + " - RM" + harga);
-  total += harga;
-  document.getElementById('senarai').innerHTML = cart.join("<br>");
-  document.getElementById('jumlah').innerText = "RM" + total.toFixed(2);
-}
-function hantar(){
-  let nama = document.getElementById('nama').value;
-  let cara = document.getElementById('cara').value;
-  let alamat = document.getElementById('alamat').value;
-  if(cart.length==0){alert("Sila pilih burger dulu");return;}
-  if(!nama){alert("Sila isi nama");return;}
-  let mesej = "Assalamualaikum Mambang Burger!%0A%0A*ORDER BARU*%0A";
+var cart = [];
+var total = 0;
+var buttons = document.querySelectorAll('.add-btn');
+buttons.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var nama = btn.getAttribute('data-nama');
+    var harga = parseInt(btn.getAttribute('data-harga'));
+    cart.push(nama + " - RM" + harga);
+    total = total + harga;
+    document.getElementById('senarai').innerHTML = cart.join("<br>");
+    document.getElementById('jumlah').innerText = "RM" + total;
+  });
+});
+document.getElementById('hantar').addEventListener('click', function(){
+  var nama = document.getElementById('nama').value;
+  var cara = document.getElementById('cara').value;
+  var alamat = document.getElementById('alamat').value;
+  if(cart.length === 0){ alert("Sila pilih burger dulu"); return; }
+  if(!nama){ alert("Sila isi nama"); return; }
+  var mesej = "Assalamualaikum Mambang Burger!%0A%0AORDER BARU%0A";
   mesej += "Nama: " + nama + "%0A";
   mesej += "Cara: " + cara + "%0A";
   mesej += "Alamat: " + alamat + "%0A%0A";
   mesej += "Order:%0A" + cart.join("%0A") + "%0A%0A";
-  mesej += "Jumlah: RM" + total.toFixed(2);
-  // TUKAR NOMBOR DI BAWAH NI KE NOMBOR KAMU UNTUK TEST
-  let nombor = "60179357841";
+  mesej += "Jumlah: RM" + total;
+  var nombor = "60179357841";
   window.open("https://wa.me/" + nombor + "?text=" + mesej, "_blank");
-}
+});
 </script>
 </body>
 </html>
